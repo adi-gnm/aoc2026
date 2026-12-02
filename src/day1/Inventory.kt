@@ -1,3 +1,5 @@
+package day1
+
 class Inventory(val itemIds: List<Int>) {
     val inventoryMap = itemIds.groupingBy { it }.eachCount()
 
