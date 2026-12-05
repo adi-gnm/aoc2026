@@ -2,9 +2,11 @@ package day4
 
 class Barcodes(val allowedLetters: Set<Char> = setOf('r', 'o', 'y', 'g', 'b', 'v')) {
 
-    fun findTotalInstructions(barcodes: List<String>): Int {
-        return barcodes.sumOf { findShortestInstruction(it) }
-    }
+    fun findTotalInstructions(barcodes: List<String>): Int =
+        barcodes.sumOf { findShortestInstruction(it) }
+
+    fun findTotalInstructionsP2(barcodes: List<String>): Int =
+        findShortestInstruction(barcodes.joinToString(""))
 
     fun findShortestInstruction(barcode: String): Int {
         // min length = number of distinct letters

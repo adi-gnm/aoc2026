@@ -1,6 +1,7 @@
 package day4
 
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 
@@ -26,5 +27,27 @@ class BarcodesTest {
         }.all { it }
 
         assertTrue(passed)
+    }
+
+    @Test
+    fun part2() {
+        val inputs = listOf(
+            "rro??",
+            "?g",
+            "?g???",
+            "??r?????",
+            "??g?",
+            "??",
+            "yy?v?o",
+            "???v",
+            "b?g??",
+            "?y??v?or",
+            "????r?o",
+            "??",
+            "?????",
+            "?r??v?r",
+        )
+
+        assertEquals(16, Barcodes().findTotalInstructionsP2(inputs))
     }
 }

@@ -25,6 +25,7 @@ fun main() {
     // day 4
     val spoiledBarcodes = readFile("src/day4/spoiledBarcodes.txt")
     println(Barcodes().findTotalInstructions(spoiledBarcodes))
+    println(Barcodes().findTotalInstructionsP2(spoiledBarcodes))
 }
 
 private fun readFile(path: String): List<String> = File(path)
