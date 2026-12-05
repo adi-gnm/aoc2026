@@ -1,18 +1,21 @@
 import day1.Inventory
-import day3.Arbre
+import day4.Barcodes
 
 fun main() {
-    // day1
+//    // day1
 //    println(inventory.commonProductIds())
 //    println(inventory.leastCommonProductIds())
 
-    // day 2
+//    // day 2
 //    println(GreenThumbRobot().calculateDistance(greenRobotInstructions))
 //    println(GreenThumbRobot().calculateLongestDistance(greenRobotInstructions))
 
-    // day 3
-    println(Arbre().countSquares(forest))
-    println(Arbre().countRotatedSquares(forest))
+//    // day 3
+//    println(Arbre().countSquares(forest))
+//    println(Arbre().countRotatedSquares(forest))
+
+    // day 4
+    println(Barcodes().findTotalInstructions(listOf("")))
 }
 
 val forest = """
