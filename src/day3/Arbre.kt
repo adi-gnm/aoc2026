@@ -49,4 +49,65 @@ class Arbre {
         }
         return count
     }
+
+    data class Point(
+        val y: Int,
+        val x: Int,
+        val hasTree: Boolean,
+    )
+
+    // x gap between first & second is count of rows to skip between 1 & 3, and 2 & 4
+    // y gap between first and second is x gap between 1 & 3, and 2 & 4
+    fun countRotatedSquares(grid: String): Int {
+        val a = grid.split("\n").mapIndexed { y, string ->
+            string.mapIndexed { x, ch ->
+                Point(x = x, y = y, hasTree = ch == '#')
+            }
+        }
+        val flattened = a.flatten()
+
+        val squares = mutableSetOf<Set<Point>>()
+        flattened.forEachIndexed { start, _ ->
+            val indexOfFirstTree = findNextTreeIndex(start, flattened)
+            if (indexOfFirstTree > -1) {
+                val x1 = flattened[indexOfFirstTree]
+
+                var currentIndex = indexOfFirstTree
+                while(currentIndex < flattened.size - 1) {
+                    currentIndex++
+                    val indexOfX2 = findNextTreeIndex(currentIndex, flattened)
+                    if (indexOfX2 > -1) {
+                        val x2 = flattened[indexOfX2]
+                        val gapX = x2.x - x1.x
+                        val gapY = x2.y - x1.y
+
+                        val x3 = Point(
+                            y = x1.y + gapX,
+                            x = x1.x - gapY,
+                            hasTree = true,
+                        )
+                        val x4 = Point(
+                            y = x2.y + gapX,
+                            x = x2.x - gapY,
+                            hasTree = true,
+                        )
+
+                        if (x3 in flattened && x4 in flattened) {
+                            squares.add(setOf(x1, x2, x3, x4))
+//                            println("squares: ${squares.size}")
+                        }
+                    }
+                }
+            }
+        }
+
+        return squares.size
+    }
+
+    fun findNextTreeIndex(start: Int, flattened: List<Point>): Int {
+        val remaining = flattened.subList(start, flattened.size)
+        return remaining.indexOfFirst { it.hasTree }.let {
+            if (it == -1) -1 else it + start
+        }
+    }
 }
