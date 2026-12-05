@@ -25,7 +25,6 @@ class Barcodes(val allowedLetters: Set<Char> = setOf('r', 'o', 'y', 'g', 'b', 'v
             val pattern = barcode.substring(firstIndex, patternEndIndex)
             val remainingBarcode = barcode.substring(patternEndIndex)
             if (doesRepeatSuccessfully(pattern, remainingBarcode)) {
-                println(pattern)
                 return pattern.length
             }
             patternLength++

@@ -1,5 +1,6 @@
 import day1.Inventory
 import day4.Barcodes
+import java.io.File
 
 fun main() {
 //    // day1
@@ -15,8 +16,14 @@ fun main() {
 //    println(Arbre().countRotatedSquares(forest))
 
     // day 4
-    println(Barcodes().findTotalInstructions(listOf("")))
+    println(Barcodes().findTotalInstructions(readSpoiledBarcodes()))
 }
+
+fun readSpoiledBarcodes(): List<String> = File("src/day4/spoiledBarcodes.txt")
+    .bufferedReader()
+    .use {
+        it.readAllLines()
+    }
 
 val forest = """
     .....#...................................#................##.......................#........#..........#.............#...#...................
