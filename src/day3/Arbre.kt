@@ -67,16 +67,19 @@ class Arbre {
         val flattened = a.flatten()
 
         val squares = mutableSetOf<Set<Point>>()
-        flattened.forEachIndexed { start, _ ->
-            val indexOfFirstTree = findNextTreeIndex(start, flattened)
+        var startIndex = 0
+        while (startIndex < flattened.size - 1) {
+            val indexOfFirstTree = findNextTreeIndex(startIndex, flattened)
             if (indexOfFirstTree > -1) {
+                startIndex = indexOfFirstTree + 1
                 val x1 = flattened[indexOfFirstTree]
 
-                var currentIndex = indexOfFirstTree
-                while(currentIndex < flattened.size - 1) {
-                    currentIndex++
-                    val indexOfX2 = findNextTreeIndex(currentIndex, flattened)
+                var secondIndex = indexOfFirstTree + 1
+                while(secondIndex < flattened.size - 1) {
+                    val indexOfX2 = findNextTreeIndex(secondIndex, flattened)
                     if (indexOfX2 > -1) {
+                        secondIndex = indexOfX2 + 1
+
                         val x2 = flattened[indexOfX2]
                         val gapX = x2.x - x1.x
                         val gapY = x2.y - x1.y
@@ -94,10 +97,13 @@ class Arbre {
 
                         if (x3 in flattened && x4 in flattened) {
                             squares.add(setOf(x1, x2, x3, x4))
-//                            println("squares: ${squares.size}")
                         }
+                    } else {
+                        secondIndex = flattened.size - 1
                     }
                 }
+            } else {
+                startIndex = flattened.size - 1
             }
         }
 

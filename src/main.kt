@@ -11,6 +11,7 @@ fun main() {
 //    println(GreenThumbRobot().calculateLongestDistance(greenRobotInstructions))
 
     // day 3
+    println(Arbre().countSquares(forest))
     println(Arbre().countRotatedSquares(forest))
 }
 

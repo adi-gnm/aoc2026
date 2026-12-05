@@ -91,7 +91,7 @@ class ArbreTest {
 
         val arbre = Arbre()
         val passed = testGrids.mapIndexed { index, (grid, count) ->
-            val actual = arbre.countRotatedSquares(grid)
+            val actual = arbre.countSquares(grid)
             val success = count == actual
             println("==== $index: ${if (success) "PASSED" else "FAILED (expected: $count, actual: $actual)"} ====")
             if (!success) {
